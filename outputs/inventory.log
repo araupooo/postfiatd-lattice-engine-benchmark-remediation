@@ -1,0 +1,35 @@
+postfiatd_head: 0085a1ff885d6a446369cf73a4430f75af22be55
+lattice_term_hits: 0
+lattice_code_present: NO
+keytype_enum:
+  include/xrpl/protocol/KeyType.h:28:enum class KeyType {
+  include/xrpl/protocol/KeyType.h-29-    secp256k1 = 0,
+  include/xrpl/protocol/KeyType.h-30-    ed25519 = 1,
+  include/xrpl/protocol/KeyType.h-31-};
+verify_callsites: 3
+  src/libxrpl/protocol/PublicKey.cpp:275:        return secp256k1_ecdsa_verify(
+  src/libxrpl/protocol/PublicKey.cpp:281:    return secp256k1_ecdsa_verify(
+  src/libxrpl/protocol/PublicKey.cpp:311:            return ed25519_sign_open(
+sign_callsites: 3
+  src/libxrpl/protocol/SecretKey.cpp:237:    if (secp256k1_ecdsa_sign(
+  src/libxrpl/protocol/SecretKey.cpp:265:            ed25519_sign(
+  src/libxrpl/protocol/SecretKey.cpp:275:            if (secp256k1_ecdsa_sign(
+publickey_type_dispatch: 2
+  include/xrpl/protocol/PublicKey.h:230:publicKeyType(Slice const& slice);
+  src/libxrpl/protocol/PublicKey.cpp:224:publicKeyType(Slice const& slice)
+secret_erasure: 6
+  src/libxrpl/protocol/SecretKey.cpp:111:            secure_erase(buf.data(), buf.size());
+  src/libxrpl/protocol/SecretKey.cpp:170:                secure_erase(buf.data(), buf.size());
+  src/libxrpl/protocol/SecretKey.cpp:304:    secure_erase(buf, sizeof(buf));
+  src/libxrpl/protocol/SecretKey.cpp:53:    secure_erase(buf_, sizeof(buf_));
+  src/libxrpl/protocol/Seed.cpp:46:    secure_erase(buf_.data(), buf_.size());
+  src/libxrpl/protocol/Seed.cpp:71:    secure_erase(buffer.data(), buffer.size());
+memcmp_equality: 7
+  include/xrpl/basics/Buffer.h:228:    return std::memcmp(lhs.data(), rhs.data(), lhs.size()) == 0;
+  include/xrpl/basics/Slice.h:213:    return std::memcmp(lhs.data(), rhs.data(), lhs.size()) == 0;
+  include/xrpl/protocol/PublicKey.h:141:    return std::memcmp(lhs.data(), rhs.data(), rhs.size()) == 0;
+  include/xrpl/protocol/SecretKey.h:104:        std::memcmp(lhs.data(), rhs.data(), rhs.size()) == 0;
+  src/test/basics/Buffer_test.cpp:70:        BEAST_EXPECT(std::memcmp(b3.data(), data, b3.size()) == 0);
+  src/test/nodestore/import_test.cpp:412:                        std::memcmp(check.first, clean.get(), size) == 0);
+  src/xrpld/nodestore/detail/codec.h:247:                if (std::memcmp(h, zero32(), 32) == 0)
+INVENTORY: OK
