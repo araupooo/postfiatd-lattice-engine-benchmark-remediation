@@ -1,0 +1,76 @@
+{
+  "generated": "2026-12-13",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "57b2164f6fe4228a8598365d7175f6946eb05fa3caf8ce060f51e5cd20179640",
+      "bytes": 2433
+    },
+    {
+      "path": "README.md",
+      "sha256": "3a0af69d2ef605fbf48064312132cc72bfe2e62f745cc4ed7ba97f3f5a9c3a7a",
+      "bytes": 3835
+    },
+    {
+      "path": "claim-evidence-index.md",
+      "sha256": "986ba08e875a37805a3ccd0c61d0c0488bca88a5aba5ab72db17e2f2f8ab5dfb",
+      "bytes": 3126
+    },
+    {
+      "path": "docs/findings-remediation.md",
+      "sha256": "abc1c98dac7df5179ab04461ab7bdc280462d53f594f6325d5b98f50fd371373",
+      "bytes": 4832
+    },
+    {
+      "path": "docs/source-inventory.md",
+      "sha256": "4d1885ee63847aa5a8789cc1c5b1294e9b5907db622d8e95bdc3ed3db350f4be",
+      "bytes": 3116
+    },
+    {
+      "path": "fresh-clone-repro.md",
+      "sha256": "7cdc01a4be3e30611b12bba233dd5480c04cbc126075e55a103f5aa2b6163b4d",
+      "bytes": 2444
+    },
+    {
+      "path": "outputs/benchmark-run2.log",
+      "sha256": "dceedae80f3230afec99c9a1a330006393662e2a94f0c726e795930ce0666200",
+      "bytes": 3627
+    },
+    {
+      "path": "outputs/benchmark.log",
+      "sha256": "ca7f4ffb1f01cbe4b11357eaac1984a739cd1b573c4a5c70d38aec0688cf015f",
+      "bytes": 3627
+    },
+    {
+      "path": "outputs/inventory.log",
+      "sha256": "c5c7dc525d3ae8864d475ada89ba3bf5e92d50c54e249ad9fa2e27ea5723ffdf",
+      "bytes": 2269
+    },
+    {
+      "path": "scripts/bench_common.h",
+      "sha256": "5fc57c640962ba2d89f8386f4f645c8292cd863aa6ffa4788a949f1363707fa7",
+      "bytes": 1583
+    },
+    {
+      "path": "scripts/bench_lattice.c",
+      "sha256": "cf7fc4f86523dec6cedc2f2463fb0680e09b22d92b5154af56a66490c85a01c2",
+      "bytes": 6482
+    },
+    {
+      "path": "scripts/inventory.py",
+      "sha256": "4e0388b120dcf83d3b89c77ef66fd5a3adfd6b0852d173fa947aa2fe74ba954a",
+      "bytes": 1878
+    },
+    {
+      "path": "scripts/run_benchmarks.py",
+      "sha256": "a53b2cd5eafd6494f757443330e0e4378feb2d38afa1a3ccade807da49ff2740",
+      "bytes": 2745
+    },
+    {
+      "path": "scripts/verify_digests.py",
+      "sha256": "9e6e44bff711008189fb1369a6e5f4f514b412043a0a534f47120d3c2eb01c45",
+      "bytes": 1165
+    }
+  ]
+}
