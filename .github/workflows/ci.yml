@@ -1,0 +1,46 @@
+name: lattice-benchmark-pack
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify full SHA-256 manifest (stdlib only)
+        run: python3 scripts/verify_digests.py
+      - name: Inventory pinned postfiatd (deterministic verdicts)
+        run: |
+          git init -q /tmp/postfiatd
+          git -C /tmp/postfiatd remote add origin https://github.com/postfiatorg/postfiatd.git
+          git -C /tmp/postfiatd fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git -C /tmp/postfiatd checkout -q FETCH_HEAD
+          python3 scripts/inventory.py /tmp/postfiatd | tee /tmp/inventory-ci.log
+          grep -q "lattice_code_present: NO" /tmp/inventory-ci.log
+          grep -q "INVENTORY: OK" /tmp/inventory-ci.log
+          diff <(grep -E 'postfiatd_head|lattice_|INVENTORY' outputs/inventory.log) \
+               <(grep -E 'postfiatd_head|lattice_|INVENTORY' /tmp/inventory-ci.log)
+      - name: Build pinned liboqs 0.16.0 (minimal lattice build)
+        run: |
+          git clone -q --depth 1 --branch 0.16.0 \
+            https://github.com/open-quantum-safe/liboqs scripts/vendor/liboqs
+          test "$(git -C scripts/vendor/liboqs rev-parse HEAD)" = \
+            "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+          cmake -S scripts/vendor/liboqs -B scripts/vendor/liboqs/build \
+            -DOQS_MINIMAL_BUILD="KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build scripts/vendor/liboqs/build -j4
+      - name: Benchmark smoke run (structure/verdicts, not exact timings)
+        run: |
+          python3 scripts/run_benchmarks.py 50 | tee /tmp/bench-ci.log
+          grep -q "ALL_CHECKS: OK" /tmp/bench-ci.log
+          test "$(grep -c 'round_trip: OK' /tmp/bench-ci.log)" = "6"
+          grep -q "sizes_bytes: public_key=1952 secret_key=4032 signature=3309" /tmp/bench-ci.log
+          grep -q "sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088" /tmp/bench-ci.log
+      - name: UNMEASURED path stays honest without liboqs
+        run: |
+          mv scripts/vendor/liboqs/build /tmp/liboqs-build-bak
+          set +e
+          python3 scripts/run_benchmarks.py 50 > /tmp/unmeasured.log 2>&1
+          code=$?
+          set -e
+          test "$code" = "2"
+          grep -q "UNMEASURED" /tmp/unmeasured.log
